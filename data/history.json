@@ -1,0 +1,36 @@
+[
+  {
+    "id": "seed-253331-1",
+    "input": {
+      "distance": 450,
+      "consumption": 7.5,
+      "fuelPrice": 210,
+      "passengers": 3,
+      "tollCosts": 1200
+    },
+    "result": {
+      "fuelNeeded": 33.75,
+      "totalCost": 8287.5,
+      "costPerPassenger": 2762.5,
+      "roundTripCost": 16575
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "072fc427-a61e-4d49-9ba3-8352899aaea6",
+    "input": {
+      "distance": 4.1,
+      "consumption": 3.1,
+      "fuelPrice": 14,
+      "passengers": 1,
+      "tollCosts": 1
+    },
+    "result": {
+      "fuelNeeded": 0.13,
+      "totalCost": 2.78,
+      "costPerPassenger": 2.78,
+      "roundTripCost": 5.56
+    },
+    "createdAt": "2026-12-10T21:24:49.695Z"
+  }
+]
