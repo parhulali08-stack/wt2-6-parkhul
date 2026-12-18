@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= trip.title %></h1>
+
+  <% if (message) { %>
+    <div class="notice"><%= message %></div>
+  <% } %>
+
+  <p><strong>Route:</strong> <%= trip.origin %> → <%= trip.destination %></p>
+  <p><strong>Status:</strong> <span class="badge"><%= trip.status %></span></p>
+  <p><strong>Departure Date:</strong> <%= trip.departureDate || 'Not set' %></p>
+  <p><strong>Distance:</strong> <%= trip.distanceKm %> km</p>
+  <p><strong>Fuel Consumption:</strong> <%= trip.fuelConsumption %> L/100 km</p>
+  <p><strong>Fuel Price:</strong> <%= trip.fuelPrice %> KZT/L</p>
+  <p><strong>Passengers:</strong> <%= trip.passengers %></p>
+  <p><strong>Toll Costs:</strong> <%= trip.tollCosts %> KZT</p>
+
+  <hr />
+  <h2>Calculated Estimate</h2>
+  <p><strong>Fuel needed:</strong> <%= trip.estimate.fuelNeeded %> L</p>
+  <p><strong>Total cost (one-way):</strong> <%= trip.estimate.totalCost %> KZT</p>
+  <p><strong>Cost per passenger:</strong> <%= trip.estimate.costPerPassenger %> KZT</p>
+  <p><strong>Round-trip cost:</strong> <%= trip.estimate.roundTripCost %> KZT</p>
+
+  <div class="actions">
+    <a class="btn" href="/trips/<%= trip.id %>/edit">Edit Trip</a>
+    <form method="POST" action="/trips/<%= trip.id %>/delete" onsubmit="return confirm('Delete this trip?');">
+      <button class="btn btn-danger" type="submit">Delete Trip</button>
+    </form>
+    <a class="btn btn-secondary" href="/trips">Back to List</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

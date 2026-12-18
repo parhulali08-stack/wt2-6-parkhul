@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<section class="card">
+  <h1>Road-Trip Cost Calculator</h1>
+
+  <% if (errors) { %>
+    <div class="error-box">
+      <ul>
+        <% Object.entries(errors).forEach(([field, msg]) => { %>
+          <li><strong><%= field %>:</strong> <%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form method="GET" action="/calculator" class="form-grid">
+    <div>
+      <label for="distance">Distance (km)</label>
+      <input id="distance" name="distance" type="number" step="any" min="1" required value="<%= values.distance || '' %>" />
+    </div>
+    <div>
+      <label for="consumption">Fuel consumption (L / 100 km)</label>
+      <input id="consumption" name="consumption" type="number" step="any" min="0.1" required value="<%= values.consumption || '' %>" />
+    </div>
+    <div>
+      <label for="fuelPrice">Fuel price (KZT / L)</label>
+      <input id="fuelPrice" name="fuelPrice" type="number" step="any" min="1" required value="<%= values.fuelPrice || '' %>" />
+    </div>
+    <div>
+      <label for="passengers">Passengers</label>
+      <input id="passengers" name="passengers" type="number" step="1" min="1" required value="<%= values.passengers || 1 %>" />
+    </div>
+    <div>
+      <label for="tollCosts">Toll costs (KZT, optional)</label>
+      <input id="tollCosts" name="tollCosts" type="number" step="any" min="0" value="<%= values.tollCosts || 0 %>" />
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Calculate</button>
+    </div>
+  </form>
+
+  <% if (result) { %>
+    <hr />
+    <h2>Result</h2>
+    <p><strong>Fuel needed:</strong> <%= result.fuelNeeded %> L</p>
+    <p><strong>Total cost (one-way):</strong> <%= result.totalCost %> KZT</p>
+    <p><strong>Cost per passenger:</strong> <%= result.costPerPassenger %> KZT</p>
+    <p><strong>Round-trip cost:</strong> <%= result.roundTripCost %> KZT</p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

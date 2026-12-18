@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <div class="header-row">
+    <h1>Trips</h1>
+    <a class="btn" href="/trips/new">+ New Trip</a>
+  </div>
+
+  <% if (message) { %>
+    <div class="notice"><%= message %></div>
+  <% } %>
+
+  <form method="GET" action="/trips" class="filters-form">
+    <div>
+      <label for="q">Search</label>
+      <input id="q" name="q" type="text" value="<%= filters.q %>" placeholder="Title, origin, destination..." />
+    </div>
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All statuses</option>
+        <% statuses.forEach((s) => { %>
+          <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort">
+        <% sortFields.forEach((f) => { %>
+          <option value="<%= f %>" <%= filters.sort === f ? 'selected' : '' %>><%= f %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="order">Order</label>
+      <select id="order" name="order">
+        <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>desc</option>
+        <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>asc</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button class="btn" type="submit">Apply</button>
+      <a class="btn btn-secondary" href="/trips">Reset</a>
+    </div>
+  </form>
+
+  <% if (trips.length === 0) { %>
+    <p>No trips found.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Route</th>
+            <th>Distance</th>
+            <th>Status</th>
+            <th>Total Cost</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% trips.forEach((trip) => { %>
+            <tr>
+              <td><a href="/trips/<%= trip.id %>"><%= trip.title %></a></td>
+              <td><%= trip.origin %> → <%= trip.destination %></td>
+              <td><%= trip.distanceKm %> km</td>
+              <td><span class="badge"><%= trip.status %></span></td>
+              <td><%= trip.estimate.totalCost %> KZT</td>
+              <td>
+                <a href="/trips/<%= trip.id %>">View</a> ·
+                <a href="/trips/<%= trip.id %>/edit">Edit</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>
