@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= mode === 'edit' ? 'Edit Trip' : 'Create New Trip' %></h1>
+
+  <% if (errors && Object.keys(errors).length > 0) { %>
+    <div class="error-box">
+      <p><strong>Please fix the errors below:</strong></p>
+      <ul>
+        <% Object.entries(errors).forEach(([field, msg]) => { %>
+          <li><strong><%= field %>:</strong> <%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form method="POST" action="<%= action %>" class="form-grid">
+    <div>
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required minlength="3" maxlength="120" value="<%= formData.title || '' %>" />
+      <% if (errors && errors.title) { %><small class="field-error"><%= errors.title %></small><% } %>
+    </div>
+
+    <div>
+      <label for="origin">Origin</label>
+      <input id="origin" name="origin" type="text" required minlength="2" maxlength="80" value="<%= formData.origin || '' %>" />
+      <% if (errors && errors.origin) { %><small class="field-error"><%= errors.origin %></small><% } %>
+    </div>
+
+    <div>
+      <label for="destination">Destination</label>
+      <input id="destination" name="destination" type="text" required minlength="2" maxlength="80" value="<%= formData.destination || '' %>" />
+      <% if (errors && errors.destination) { %><small class="field-error"><%= errors.destination %></small><% } %>
+    </div>
+
+    <div>
+      <label for="distanceKm">Distance (km)</label>
+      <input id="distanceKm" name="distanceKm" type="number" step="any" min="1" max="20000" required value="<%= formData.distanceKm ?? '' %>" />
+      <% if (errors && errors.distanceKm) { %><small class="field-error"><%= errors.distanceKm %></small><% } %>
+    </div>
+
+    <div>
+      <label for="fuelConsumption">Fuel consumption (L / 100 km)</label>
+      <input id="fuelConsumption" name="fuelConsumption" type="number" step="any" min="0.5" max="100" required value="<%= formData.fuelConsumption ?? '' %>" />
+      <% if (errors && errors.fuelConsumption) { %><small class="field-error"><%= errors.fuelConsumption %></small><% } %>
+    </div>
+
+    <div>
+      <label for="fuelPrice">Fuel price (KZT / L)</label>
+      <input id="fuelPrice" name="fuelPrice" type="number" step="any" min="1" max="10000" required value="<%= formData.fuelPrice ?? '' %>" />
+      <% if (errors && errors.fuelPrice) { %><small class="field-error"><%= errors.fuelPrice %></small><% } %>
+    </div>
+
+    <div>
+      <label for="passengers">Passengers</label>
+      <input id="passengers" name="passengers" type="number" step="1" min="1" max="50" required value="<%= formData.passengers ?? 1 %>" />
+      <% if (errors && errors.passengers) { %><small class="field-error"><%= errors.passengers %></small><% } %>
+    </div>
+
+    <div>
+      <label for="tollCosts">Toll costs (KZT, optional)</label>
+      <input id="tollCosts" name="tollCosts" type="number" step="any" min="0" max="1000000" value="<%= formData.tollCosts ?? 0 %>" />
+      <% if (errors && errors.tollCosts) { %><small class="field-error"><%= errors.tollCosts %></small><% } %>
+    </div>
+
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <% statuses.forEach((s) => { %>
+          <option value="<%= s %>" <%= formData.status === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+      <% if (errors && errors.status) { %><small class="field-error"><%= errors.status %></small><% } %>
+    </div>
+
+    <div>
+      <label for="departureDate">Departure Date (optional)</label>
+      <input id="departureDate" name="departureDate" type="date" value="<%= formData.departureDate || '' %>" />
+      <% if (errors && errors.departureDate) { %><small class="field-error"><%= errors.departureDate %></small><% } %>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit"><%= mode === 'edit' ? 'Save Changes' : 'Create Trip' %></button>
+      <a class="btn btn-secondary" href="/trips">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

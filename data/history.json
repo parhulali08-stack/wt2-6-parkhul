@@ -32,5 +32,39 @@
       "roundTripCost": 5.56
     },
     "createdAt": "2026-12-10T21:24:49.695Z"
+  },
+  {
+    "id": "400438fd-eeea-463c-a38e-1151611157c1",
+    "input": {
+      "distance": 220,
+      "consumption": 8,
+      "fuelPrice": 250,
+      "passengers": 5,
+      "tollCosts": 500
+    },
+    "result": {
+      "fuelNeeded": 17.6,
+      "totalCost": 4900,
+      "costPerPassenger": 980,
+      "roundTripCost": 9800
+    },
+    "createdAt": "2026-12-18T08:12:39.196Z"
+  },
+  {
+    "id": "3c74c2d9-7f96-49b9-ae76-e0ca3b38e40c",
+    "input": {
+      "distance": 220,
+      "consumption": 8,
+      "fuelPrice": 250,
+      "passengers": 4,
+      "tollCosts": 0
+    },
+    "result": {
+      "fuelNeeded": 17.6,
+      "totalCost": 4400,
+      "costPerPassenger": 1100,
+      "roundTripCost": 8800
+    },
+    "createdAt": "2026-12-18T08:45:13.562Z"
   }
 ]
