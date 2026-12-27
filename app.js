@@ -31,9 +31,9 @@ app.use('/', pagesRoutes);
 app.use('/trips', tripsRoutes);
 app.use('/calculator', calculatorRoutes);
 app.use('/api', apiRoutes);
+app.use('/api', apiTripsRoutes);
 
 app.use(notFound);
-app.use('/api', apiTripsRoutes);
 app.use(errorHandler);
 
 export default app;
