@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "WT2 A3 - Variant 6 Travel Planner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "tripId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "GET Trips (list + filter + pagination)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/trips?page=1&limit=5" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json(); if (j.data && j.data[0]) pm.collectionVariables.set('tripId', j.data[0].id);"] } }]
+    },
+    {
+      "name": "POST Trip (create)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Astana to Burabay\",\"origin\":\"Astana\",\"destination\":\"Burabay\",\"distance_km\":260,\"fuel_consumption\":7.5,\"fuel_price\":215,\"passengers\":3,\"toll_costs\":0,\"status\":\"planned\"}" },
+        "url": "{{baseUrl}}/api/trips"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "const j = pm.response.json(); if (j.data && j.data.id) pm.collectionVariables.set('tripId', j.data.id);"] } }]
+    },
+    {
+      "name": "GET Trip by ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/{{tripId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "GET Summary Report",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/trips-summary" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "GET External Weather",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/external/weather?city=Astana" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "NEG 1: Invalid UUID (400)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/not-a-uuid" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.expect(pm.response.code).to.be.oneOf([400, 404]));"] } }]
+    },
+    {
+      "name": "NEG 2: Missing Trip (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/trips/00000000-0000-0000-0000-000000000000" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }]
+    },
+    {
+      "name": "NEG 3: Missing required fields POST (400)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/trips" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "NEG 4: Assign non-existent driver TX rollback",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"driver_id\":\"00000000-0000-0000-0000-000000000000\",\"stop_order\":99,\"place_name\":\"Rollback Test\"}" }, "url": "{{baseUrl}}/api/trips/{{tripId}}/assign-driver" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('400/404/409', () => pm.expect(pm.response.code).to.be.oneOf([400, 404, 409]));"] } }]
+    },
+    {
+      "name": "NEG 5: Invalid city weather (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/external/weather?city=NoSuchCityXYZ123" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }]
+    },
+    {
+      "name": "NEG 6: Delete missing trip (404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/trips/00000000-0000-0000-0000-000000000000" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }]
+    }
+  ]
+}
