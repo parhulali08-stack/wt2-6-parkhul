@@ -8,6 +8,7 @@ import pagesRoutes from './routes/pages.routes.js';
 import tripsRoutes from './routes/trips.routes.js';
 import calculatorRoutes from './routes/calculator.routes.js';
 import apiRoutes from './routes/api.routes.js';
+import apiTripsRoutes from './routes/api.trips.routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +33,7 @@ app.use('/calculator', calculatorRoutes);
 app.use('/api', apiRoutes);
 
 app.use(notFound);
+app.use('/api', apiTripsRoutes);
 app.use(errorHandler);
 
 export default app;
